@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0d18">
+<meta name="description" content="Colección de juegos cooperativos: fichas, enlaces, consejos e instrucciones para preparar partidas en grupo.">
 <title>JuegosCoop — Juegos cooperativos</title>
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +18,7 @@ body{font-family:Manrope,system-ui,sans-serif;background:radial-gradient(ellipse
 button,a,input{font:inherit}
 a{color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .aura{position:fixed;width:70vmax;height:70vmax;top:-42vmax;right:-25vmax;background:radial-gradient(circle,#a78bfa20,transparent 66%);pointer-events:none;z-index:-1}
 .wrap{width:min(1120px,calc(100% - 44px));margin:auto}
 nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,22px);padding:17px 14px;margin:0 -14px;border-bottom:1px solid var(--line);background:#0b0d18ed;backdrop-filter:blur(18px);border-radius:0 0 15px 15px;min-width:0} .brand{white-space:nowrap;flex:0 0 auto} .navlinks{min-width:0;justify-content:flex-end;gap:clamp(9px,1.8vw,22px)} .navlinks a{white-space:nowrap}
@@ -85,7 +87,6 @@ details[open]>summary:after{content:"−";transform:rotate(180deg);background:#a
 .info-card:hover{transform:translateY(-4px);border-color:#a78bfa77}.info-icon{font-size:1.35rem;margin-bottom:10px}.info-card h3{font-size:1rem;margin-bottom:6px}.info-card p{color:var(--mut);font-size:.85rem}
 .steps{display:grid;gap:10px}.steps details summary{padding:17px}.step-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#a78bfa20;color:#d7caff;font-size:.78rem;margin-right:10px}
 .faq{display:grid;gap:10px}
-.version-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.version-list details{background:#ffffff05}
 footer{border-top:1px solid var(--line);margin-top:100px;padding:35px 0 45px;color:#81899f;font-size:.82rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 footer a{color:#cbbaff;text-decoration:none}
 #backtop{position:fixed;right:22px;bottom:22px;z-index:15;width:46px;height:46px;border:1px solid #a78bfa66;border-radius:14px;background:#17172beF;color:white;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
@@ -95,9 +96,80 @@ footer a{color:#cbbaff;text-decoration:none}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}.reveal.in{opacity:1;transform:none}
 @media(max-width:980px){.navlinks{gap:12px}.navlinks a{font-size:.8rem}}
 @media(max-width:850px){.index{grid-template-columns:repeat(2,1fr)}.game{grid-template-columns:1fr;gap:22px}.game:nth-of-type(even) .art{order:0}.game{margin:38px 0 58px}.info-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.wrap{width:min(100% - 30px,1120px)}nav{padding:13px 12px;margin:0 -8px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:12px 16px;background:#101324f7;border:1px solid var(--line);border-radius:0 0 14px 14px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 35px #0008}.navlinks.open{display:flex}.navlinks a{padding:10px 5px;font-size:.92rem}.section-heading{display:block;margin-top:75px}.section-heading p{margin-top:10px}.info-grid{grid-template-columns:1fr}.version-list{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}footer{margin-top:70px}header{padding-top:90px}}
+@media(max-width:760px){.wrap{width:min(100% - 30px,1120px)}nav{padding:13px 12px;margin:0 -8px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:12px 16px;background:#101324f7;border:1px solid var(--line);border-radius:0 0 14px 14px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 35px #0008}.navlinks.open{display:flex}.navlinks a{padding:10px 5px;font-size:.92rem}.section-heading{display:block;margin-top:75px}.section-heading p{margin-top:10px}.info-grid{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}footer{margin-top:70px}header{padding-top:90px}}
 @media(max-width:420px){.wrap{width:calc(100% - 24px)}nav{margin:0 -6px}.brand{font-size:1rem}.art-label{font-size:.85rem}.gallery-controls{gap:5px}.gallery-controls button{width:31px;height:31px}.gallery-count{font-size:.65rem}.game-actions .btn{flex:1}.specs{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* interacción */
+h1{letter-spacing:-.04em;line-height:1.15}
+.word{display:inline-block;white-space:nowrap;padding:0 .08em}
+h1 i{display:inline-block;font-style:normal;color:var(--k,#fff);animation:drop .7s cubic-bezier(.2,1.6,.4,1) backwards;transition:translate .25s cubic-bezier(.2,1.8,.4,1),rotate .25s,text-shadow .25s}
+h1 i:hover{translate:0 -.12em;rotate:-7deg;text-shadow:0 0 35px #a78bfa}
+@keyframes drop{from{opacity:0;transform:translateY(-.6em) rotate(12deg)}}
+.art img{animation:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+.art,.index a,.info-card,.game details{--x:50%;--y:50%;--rx:0deg;--ry:0deg}
+.art{transition:transform .18s ease-out,box-shadow .35s,border-color .35s}
+.art:hover{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.035);border-color:var(--c);box-shadow:0 0 25px var(--c),0 0 80px var(--c),0 30px 60px #000a}
+.art:hover img{transform:scale(1.12) translate(var(--mx,0),var(--my,0));filter:brightness(1.18) saturate(1.3)}
+.art:after,.index a:after,.info-card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle 220px at var(--x) var(--y),#ffffff45,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.art:hover:after,.index a:hover:after,.info-card:hover:after{opacity:1}
+.art:before{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-50%;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:skewX(-18deg);z-index:2;pointer-events:none}
+.art:hover:before{left:130%;transition:left .8s}
+.index a,.info-card{position:relative}
+.index a:hover,.info-card:hover{transform:perspective(600px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-7px);box-shadow:0 12px 40px #a78bfa40}
+.info-card:hover .info-icon{animation:wiggle .5s}
+.info-icon{width:max-content}
+@keyframes wiggle{25%{transform:rotate(-18deg) scale(1.3)}65%{transform:rotate(14deg) scale(1.2)}}
+.btn,.filter,.brand,.pill,.spec{position:relative;overflow:hidden;translate:var(--tx,0) var(--ty,0)}
+.pill,.spec,.brand{transition:scale .2s,border-color .2s,text-shadow .2s}
+.pill:hover,.spec:hover,.brand:hover{scale:1.08;border-color:#a78bfa;text-shadow:0 0 14px #a78bfa}
+#backtop{overflow:hidden}
+.btn:active,.filter:active,#backtop:active{scale:.93}
+details:hover{border-color:#a78bfa88;box-shadow:0 0 22px #a78bfa25}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none;animation:rip .6s forwards}
+@keyframes rip{to{scale:14;opacity:0}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:50}
+h2{width:max-content;max-width:100%;background:linear-gradient(90deg,#fff 40%,#c9b8ff,#f28ba4,#fff 60%) 100%/300%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1s}
+h2:hover{background-position:0}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#a78bfa,#f05b78);z-index:60}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.art:hover,.art:hover img{transform:none}}
+.coop i{background:linear-gradient(90deg,#d4c6ff,#a78bfa,#f28ba4,#d4c6ff) 0 0/4em 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:drop .7s cubic-bezier(.2,1.6,.4,1) backwards,flow 4s linear infinite}
+.coop i:hover{text-shadow:none;filter:drop-shadow(0 0 18px #a78bfa)}
+@keyframes flow{from{background-position:calc(var(--n) * -.6em) 0}to{background-position:calc(var(--n) * -.6em - 4em) 0}}
+/* encabezados sin recortes y color que sigue al cursor */
+h1,h2,h3{line-height:1.35;letter-spacing:-.03em}
+h1{letter-spacing:0}h1 i{padding:0 .015em .06em;line-height:1.3}
+h2,.game-copy h3,.info-card h3,.index b{--hr:.1px;display:block;width:fit-content;max-width:100%;padding:0 .12em .12em 0;color:transparent;background:radial-gradient(circle var(--hr) at var(--hx,50%) var(--hy,50%),#f28ba4,#a78bfa 55%,transparent) ,linear-gradient(#fff,#fff);-webkit-background-clip:text;background-clip:text}
+
+/* barra superior */
+nav{top:10px;margin:10px 0 0;padding:10px 14px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#111427ee,#111427ee) padding-box,linear-gradient(90deg,#a78bfa,#f05b78,#4cc9f0,#a78bfa) border-box;background-size:auto,300% 100%;animation:edge 6s linear infinite;box-shadow:0 10px 35px #8b5cf640;transition:padding .25s,box-shadow .25s}
+nav.small{padding:5px 12px;box-shadow:0 8px 30px #f05b7855}
+@keyframes edge{to{background-position:0 0,300% 0}}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 6px}
+.navlinks{position:relative;gap:4px}
+.navlinks a{position:relative;z-index:1;padding:7px 14px;border-radius:999px}
+.navlinks a span{display:inline-block;margin-right:6px;transition:transform .3s cubic-bezier(.2,2,.4,1)}
+.navlinks a:hover span,.navlinks a.active span{transform:scale(1.4) rotate(-12deg)}
+#glider{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(110deg,#8b5cf6,#c05283);box-shadow:0 0 20px #a78bfa88;opacity:0;transition:all .35s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+@media(max-width:760px){nav{margin:8px 0 0}.navlinks{position:absolute;gap:4px;border-radius:18px;top:calc(100% + 8px)}.navlinks.open a{animation:slide .35s backwards}.navlinks a.active{background:#8b5cf655}#glider{display:none}}
+/* desplegables */
+details{position:relative;transition:translate .25s,scale .25s,border-color .25s,box-shadow .25s}
+details:hover{translate:6px 0}
+details[open]{box-shadow:0 0 30px #a78bfa40,inset 3px 0 #f05b78}
+details{background-image:radial-gradient(circle 170px at var(--sx,-300px) var(--sy,-300px),#a78bfa26,transparent)}
+summary:after{content:"+"!important;transition:rotate .4s cubic-bezier(.2,2,.4,1),scale .3s,background .3s!important;transform:none!important}
+summary:hover:after{scale:1.25}
+details.on>summary:after{rotate:135deg;background:linear-gradient(120deg,#8b5cf6,#f05b78);color:#fff}
+.detail-content{animation:none}
+details.on .detail-content>*{animation:slide .45s backwards}
+details.on .detail-content>:nth-child(2){animation-delay:.08s}details.on .detail-content>:nth-child(3){animation-delay:.16s}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+h1 i{letter-spacing:0;padding:0 .06em .06em;margin:0 -.095em}
+.detail-content{overflow:hidden;box-sizing:border-box}
+summary{justify-content:flex-start!important}
+summary:after,details[open]>summary:after,details.on>summary:after{content:""!important;box-sizing:border-box;margin-left:auto;width:11px;height:11px;flex:0 0 11px;border:solid #c9b8ff;border-width:0 3px 3px 0;border-radius:2px;background:none!important;rotate:45deg;translate:0 -3px;transform:none!important;transition:rotate .4s,translate .4s,border-color .3s!important}
+summary:hover:after{translate:0 1px;scale:1.2}
+details.on>summary:after{rotate:225deg;translate:0 2px;border-color:#f28ba4}
 </style>
 </head>
 <body>
@@ -108,19 +180,18 @@ footer a{color:#cbbaff;text-decoration:none}
   <a class="brand" href="#inicio">Juegos<span>Coop</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">☰ <span class="sr-only">Abrir menú</span></button>
   <div class="navlinks" id="navlinks">
-    <a href="#juegos">Juegos</a><a href="#guia">Instrucciones</a><a href="#normas">Normas</a><a href="#faq">Preguntas</a><a href="#versiones">Versiones</a>
+    <a href="#juegos">Juegos</a><a href="#guia">Instrucciones</a><a href="#normas">Normas</a><a href="#faq">Preguntas</a>
   </div>
 </nav>
 <header id="inicio">
-  <span class="eyebrow">Cooperar · sobrevivir · repetir</span>
-  <h1>Juegos <span class="gradient">Coop</span></h1>
+  <h1 aria-label="Juegos Coop"><span class="word" aria-hidden="true"><i style="--n:0">J</i><i style="--n:1">u</i><i style="--n:2">e</i><i style="--n:3">g</i><i style="--n:4">o</i><i style="--n:5">s</i></span> <span class="word coop" aria-hidden="true"><i style="--n:6">C</i><i style="--n:7">o</i><i style="--n:8">o</i><i style="--n:9">p</i></span></h1>
   <p class="lead">Nuestra colección de juegos cooperativos. Encuentra tu próxima partida, consulta las fichas y prepara al equipo antes de entrar.</p>
   <div class="hero-actions"><a class="btn" href="#juegos">Explorar juegos <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#guia">Cómo empezar</a></div>
-  <p class="updated">Colección del grupo · Información y versiones orientativas</p>
+  <p class="updated">Colección del grupo · Pasa el ratón, haz clic y explora</p>
 </header>
 
 <section aria-labelledby="seleccion-title">
-  <div class="section-heading"><div><span class="eyebrow">Acceso rápido</span><h2 id="seleccion-title">Elige tu partida</h2></div><p>Salta directamente a la ficha del juego que os apetezca jugar.</p></div>
+  <div class="section-heading"><div><h2 id="seleccion-title">Elige tu partida</h2></div><p>Salta directamente a la ficha del juego que os apetezca jugar.</p></div>
   <div class="index">
     <a href="#mimesis" style="--c:#9b7aff"><small>Terror y engaño</small><b>MIMESIS ↗</b></a>
     <a href="#repo" style="--c:#e4b54a"><small>Extracción y físicas</small><b>R.E.P.O. ↗</b></a>
@@ -130,10 +201,10 @@ footer a{color:#cbbaff;text-decoration:none}
 </section>
 
 <section id="juegos">
-  <div class="section-heading"><div><span class="eyebrow">La colección</span><h2>Juegos disponibles</h2></div><p>Abre cada ficha para ver los datos, recomendaciones y consejos para el equipo.</p></div>
+  <div class="section-heading"><div><h2>Juegos disponibles</h2></div><p>Abre cada ficha para ver los datos, recomendaciones y consejos para el equipo.</p></div>
 
   <article class="game reveal" id="mimesis" data-name="mimesis" data-tags="terror coop">
-    <div class="art gallery" style="--c:#7c5cff" data-images="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/8a2a6edc97fbf23ea6941974bdf4ed9a6ab34eb4/header.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/capsule_616x353.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/library_hero.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/library_600x900.jpg" data-label="MIMESIS"><img class="gallery-image" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/8a2a6edc97fbf23ea6941974bdf4ed9a6ab34eb4/header.jpg" alt="Imagen de MIMESIS" loading="lazy"><div class="gallery-shade"></div><span class="art-label">MIMESIS</span><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imagen anterior">‹</button><span class="gallery-count" aria-live="polite">01 / 04</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">›</button></div><div class="gallery-progress"><span></span></div></div>
+    <div class="art gallery" style="--c:#7c5cff" data-fallback="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/capsule_616x353.jpg"><img class="gallery-image" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/8a2a6edc97fbf23ea6941974bdf4ed9a6ab34eb4/header.jpg" alt="Imagen de MIMESIS" loading="lazy"><div class="gallery-shade"></div><span class="art-label">MIMESIS</span></div>
     <div class="game-copy"><h3>MIMESIS</h3><div class="pills"><span class="pill">Terror psicológico</span><span class="pill">Hasta 4 jugadores</span></div>
       <p>Sobrevivid a bordo de un tranvía mientras unas criaturas imitan la voz y la conducta de tus compañeros. La comunicación puede ser vuestra mejor herramienta… o vuestra peor trampa.</p>
       <details><summary>Ficha técnica y consejo</summary><div class="detail-content">
@@ -141,12 +212,12 @@ footer a{color:#cbbaff;text-decoration:none}
         <p><strong>Consejo para el equipo:</strong> desconfiad de las voces conocidas y confirmad quién es quién antes de seguir a alguien.</p>
         <p><strong>Antes de jugar:</strong> comprobad el micrófono y acordad una señal sencilla para identificar a los compañeros reales.</p>
       </div></details>
-      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/z37jp8lyi0qxegd/MIMESIS.zip/file?action=check" target="_blank" rel="noopener noreferrer">Descargar ↗</a><button class="btn secondary copy-game" type="button" data-copy="MIMESIS">Copiar nombre</button></div>
+      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/z37jp8lyi0qxegd/MIMESIS.zip/file?action=check" target="_blank" rel="noopener noreferrer">Descargar ↗</a><a class="btn secondary" href="https://store.steampowered.com/app/2827200/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div>
     </div>
   </article>
 
   <article class="game reveal" id="repo" data-name="r.e.p.o. repo" data-tags="terror coop fisicas">
-    <div class="art gallery" style="--c:#d9a21b" data-images="https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/header.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_616x353.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/library_hero.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/library_600x900.jpg" data-label="R.E.P.O."><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/header.jpg" alt="Imagen de R.E.P.O." loading="lazy"><div class="gallery-shade"></div><span class="art-label">R.E.P.O.</span><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imagen anterior">‹</button><span class="gallery-count" aria-live="polite">01 / 04</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">›</button></div><div class="gallery-progress"><span></span></div></div>
+    <div class="art gallery" style="--c:#d9a21b" data-fallback="https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_616x353.jpg"><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/header.jpg" alt="Imagen de R.E.P.O." loading="lazy"><div class="gallery-shade"></div><span class="art-label">R.E.P.O.</span></div>
     <div class="game-copy"><h3>R.E.P.O.</h3><div class="pills"><span class="pill">Extracción</span><span class="pill">Hasta 6 jugadores</span><span class="pill">Físicas</span></div>
       <p>Recuperad objetos de valor, transportadlos con cuidado y escapad de los monstruos. La coordinación y el control de las físicas marcan la diferencia entre cobrar y perderlo todo.</p>
       <details><summary>Ficha técnica y consejo</summary><div class="detail-content">
@@ -154,12 +225,12 @@ footer a{color:#cbbaff;text-decoration:none}
         <p><strong>Consejo para el equipo:</strong> moved los objetos grandes entre varios y despejad el camino antes de transportarlos.</p>
         <p><strong>Antes de jugar:</strong> aseguraos de que todos tenéis la misma configuración de mods y versión.</p>
       </div></details>
-      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/oa4q8kjzwi52vhr/R.E.P.O.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><button class="btn secondary copy-game" type="button" data-copy="R.E.P.O.">Copiar nombre</button></div>
+      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/oa4q8kjzwi52vhr/R.E.P.O.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><a class="btn secondary" href="https://store.steampowered.com/app/3241660/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div>
     </div>
   </article>
 
   <article class="game reveal" id="content" data-name="content warning" data-tags="terror coop">
-    <div class="art gallery" style="--c:#d93d78" data-images="https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/header.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/capsule_616x353.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/library_hero.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/library_600x900.jpg" data-label="CONTENT WARNING"><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/header.jpg" alt="Imagen de CONTENT WARNING" loading="lazy"><div class="gallery-shade"></div><span class="art-label">CONTENT WARNING</span><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imagen anterior">‹</button><span class="gallery-count" aria-live="polite">01 / 04</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">›</button></div><div class="gallery-progress"><span></span></div></div>
+    <div class="art gallery" style="--c:#d93d78" data-fallback="https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/capsule_616x353.jpg"><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/2881650/header.jpg" alt="Imagen de CONTENT WARNING" loading="lazy"><div class="gallery-shade"></div><span class="art-label">CONTENT WARNING</span></div>
     <div class="game-copy"><h3>Content Warning</h3><div class="pills"><span class="pill">Terror y humor</span><span class="pill">Hasta 4 jugadores</span></div>
       <p>Bajad a las profundidades, grabad cosas aterradoras y volved para publicar el vídeo. Cuanto más espectacular sea la grabación, más opciones tendréis de haceros virales.</p>
       <details><summary>Ficha técnica y consejo</summary><div class="detail-content">
@@ -167,12 +238,12 @@ footer a{color:#cbbaff;text-decoration:none}
         <p><strong>Consejo para el equipo:</strong> proteged a quien lleva la cámara; sin grabación no hay visitas.</p>
         <p><strong>Antes de jugar:</strong> repartid los papeles y vigilad el tiempo para que nadie se quede atrás.</p>
       </div></details>
-      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/k7na5baghfht0uz/Content_Warning.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><button class="btn secondary copy-game" type="button" data-copy="Content Warning">Copiar nombre</button></div>
+      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/k7na5baghfht0uz/Content_Warning.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><a class="btn secondary" href="https://store.steampowered.com/app/2881650/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div>
     </div>
   </article>
 
   <article class="game reveal" id="lethal" data-name="lethal company" data-tags="terror coop">
-    <div class="art gallery" style="--c:#d9602b" data-images="https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/header.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/capsule_616x353.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/library_hero.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/library_600x900.jpg" data-label="LETHAL COMPANY"><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/header.jpg" alt="Imagen de LETHAL COMPANY" loading="lazy"><div class="gallery-shade"></div><span class="art-label">LETHAL COMPANY</span><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Imagen anterior">‹</button><span class="gallery-count" aria-live="polite">01 / 04</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">›</button></div><div class="gallery-progress"><span></span></div></div>
+    <div class="art gallery" style="--c:#d9602b" data-fallback="https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/capsule_616x353.jpg"><img class="gallery-image" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1966720/header.jpg" alt="Imagen de LETHAL COMPANY" loading="lazy"><div class="gallery-shade"></div><span class="art-label">LETHAL COMPANY</span></div>
     <div class="game-copy"><h3>Lethal Company</h3><div class="pills"><span class="pill">Supervivencia</span><span class="pill">Hasta 4 jugadores</span></div>
       <p>Recoged chatarra en lunas abandonadas para cumplir la cuota de la Compañía. Explorad, comunicad los peligros y decidid cuándo merece la pena arriesgarse.</p>
       <details><summary>Ficha técnica y consejo</summary><div class="detail-content">
@@ -180,25 +251,24 @@ footer a{color:#cbbaff;text-decoration:none}
         <p><strong>Consejo para el equipo:</strong> dejad a alguien en la nave vigilando el radar y guiando al resto.</p>
         <p><strong>Antes de jugar:</strong> acordad cuándo volver a la nave y no apuréis la cuota si el riesgo es demasiado alto.</p>
       </div></details>
-      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/wx23y1gxjws0ium/Lethal_Company.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><button class="btn secondary copy-game" type="button" data-copy="Lethal Company">Copiar nombre</button></div>
+      <div class="game-actions"><a class="btn" href="https://www.mediafire.com/file/wx23y1gxjws0ium/Lethal_Company.zip/file" target="_blank" rel="noopener noreferrer">Descargar ↗</a><a class="btn secondary" href="https://store.steampowered.com/app/1966720/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div>
     </div>
   </article>
 </section>
 
 <section id="guia">
-  <div class="section-heading"><div><span class="eyebrow">Preparad la sesión</span><h2>Cómo empezar</h2></div><p>Una pequeña lista para evitar problemas técnicos justo cuando el grupo está listo.</p></div>
+  <div class="section-heading"><div><h2>Cómo empezar</h2></div><p>Una pequeña lista para evitar problemas técnicos justo cuando el grupo está listo.</p></div>
   <div class="steps">
     <details class="reveal"><summary><span><span class="step-num">01</span>Preparar Steam</span></summary><div class="detail-content"><p>Instala Steam desde su <a href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">web oficial</a>, crea tu cuenta y activa Steam Guard para protegerla.</p></div></details>
     <details class="reveal"><summary><span><span class="step-num">02</span>Conseguir el juego</span></summary><div class="detail-content"><p>Abre la ficha del juego desde esta página, revisa los requisitos del sistema y comprueba cómo funciona el multijugador. Cada jugador necesita acceso al juego.</p></div></details>
     <details class="reveal"><summary><span><span class="step-num">03</span>Instalar y actualizar</span></summary><div class="detail-content"><p>En tu biblioteca pulsa «Instalar». Antes de quedar, comprueba que todos tenéis la misma versión y los mismos mods si corresponde.</p></div></details>
     <details class="reveal"><summary><span><span class="step-num">04</span>Reunir al grupo</span></summary><div class="detail-content"><p>Añade a tus amigos en Steam. Una persona crea la sala, configura la partida e invita al resto.</p></div></details>
     <details class="reveal"><summary><span><span class="step-num">05</span>Ajustar el audio</span></summary><div class="detail-content"><p>Probad micrófono, auriculares y volumen antes de empezar, sobre todo en los juegos donde escuchar al equipo es parte de la experiencia.</p></div></details>
-    <details class="reveal"><summary><span>🛠️　Solución de problemas</span></summary><div class="detail-content"><p>Reinicia Steam, verifica la integridad de los archivos desde las propiedades del juego y desactiva temporalmente los mods para descartar conflictos. Si el problema continúa, comprobad que todos tenéis la misma versión.</p></div></details>
   </div>
 </section>
 
 <section id="normas">
-  <div class="section-heading"><div><span class="eyebrow">Buen ambiente</span><h2>Normas del grupo</h2></div><p>Cuatro acuerdos sencillos para que la diversión sea cosa de todos.</p></div>
+  <div class="section-heading"><div><h2>Normas del grupo</h2></div><p>Cuatro acuerdos sencillos para que la diversión sea cosa de todos.</p></div>
   <div class="info-grid">
     <div class="info-card reveal"><div class="info-icon">⏱️</div><h3>Puntualidad</h3><p>Avisa si vas a llegar tarde o no puedes jugar. Así el grupo puede organizarse.</p></div>
     <div class="info-card reveal"><div class="info-icon">🧩</div><h3>Mismos mods</h3><p>Acordad los mods antes de entrar en la sala y compartid la misma configuración.</p></div>
@@ -210,23 +280,13 @@ footer a{color:#cbbaff;text-decoration:none}
 </section>
 
 <section id="faq">
-  <div class="section-heading"><div><span class="eyebrow">Resolvemos dudas</span><h2>Preguntas frecuentes</h2></div><p>Respuestas rápidas a las dudas habituales sobre esta página y las partidas.</p></div>
+  <div class="section-heading"><div><h2>Preguntas frecuentes</h2></div><p>Respuestas rápidas a las dudas habituales sobre esta página y las partidas.</p></div>
   <div class="faq">
-    <details class="reveal"><summary>¿Esta página ofrece descargas?</summary><div class="detail-content"><p>No. Esta página reúne información y enlaces a las fichas oficiales de Steam; no aloja archivos de los juegos.</p></div></details>
+    <details class="reveal"><summary>¿Esta página ofrece descargas?</summary><div class="detail-content"><p>No. Esta página reúne información y enlaces externos de los juegos; no aloja archivos. Comprueba siempre que descargas desde una fuente de confianza.</p></div></details>
     <details class="reveal"><summary>¿Hace falta micrófono?</summary><div class="detail-content"><p>Es muy recomendable para todos los juegos cooperativos de la colección. En MIMESIS es especialmente importante para la mecánica de imitación.</p></div></details>
     <details class="reveal"><summary>¿Los mods son obligatorios?</summary><div class="detail-content"><p>No necesariamente. Solo instaladlos si el grupo lo acuerda. La ficha de R.E.P.O. refleja la configuración con Nekogiri Mod anotada en esta página.</p></div></details>
     <details class="reveal"><summary>¿Las versiones están siempre actualizadas?</summary><div class="detail-content"><p>Las versiones mostradas son las que estaban anotadas en la página original. Conviene comprobar la versión actual en Steam antes de organizar una partida.</p></div></details>
     <details class="reveal"><summary>¿Puedo proponer otro juego?</summary><div class="detail-content"><p>¡Claro! Habladlo con el grupo y añadidlo a la colección cuando tengáis acordados los datos, el enlace oficial y los requisitos para jugar juntos.</p></div></details>
-  </div>
-</section>
-
-<section id="versiones">
-  <div class="section-heading"><div><span class="eyebrow">Historial</span><h2>Registro de versiones</h2></div><p>Fechas y versiones conservadas de la información original. Pueden haber cambiado desde entonces.</p></div>
-  <div class="version-list">
-    <details><summary>MIMESIS <span class="pill">0.2.5</span></summary><div class="detail-content"><p>Versión anotada: 13/11/2025.</p><a href="https://store.steampowered.com/app/2827200/" target="_blank" rel="noopener noreferrer">Consultar en Steam ↗</a></div></details>
-    <details><summary>R.E.P.O. <span class="pill">0.1.2 + Mod</span></summary><div class="detail-content"><p>Versión anotada: 01/03/2025 · Nekogiri Mod.</p><a href="https://store.steampowered.com/app/3241660/" target="_blank" rel="noopener noreferrer">Consultar en Steam ↗</a></div></details>
-    <details><summary>Content Warning <span class="pill">1.15a</span></summary><div class="detail-content"><p>Versión anotada: 15/05/2024.</p><a href="https://store.steampowered.com/app/2881650/" target="_blank" rel="noopener noreferrer">Consultar en Steam ↗</a></div></details>
-    <details><summary>Lethal Company <span class="pill">v50</span></summary><div class="detail-content"><p>Versión anotada: 13/04/2024.</p><a href="https://store.steampowered.com/app/1966720/" target="_blank" rel="noopener noreferrer">Consultar en Steam ↗</a></div></details>
   </div>
 </section>
 
@@ -245,65 +305,16 @@ footer a{color:#cbbaff;text-decoration:none}
     menuButton.firstChild.textContent = open ? '✕ ' : '☰ ';
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); menuButton.setAttribute('aria-expanded','false');
+    // Deja que el navegador gestione el ancla con scroll-behavior:smooth.
+    // Evita una segunda animación JavaScript que retrasaba la navegación.
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
     menuButton.firstChild.textContent = '☰ ';
   }));
 
-  document.querySelectorAll('section').forEach(section => {
-    section.addEventListener('toggle', e => {
-      if (!e.target.matches('details') || !e.target.open) return;
-      section.querySelectorAll('details[open]').forEach(other => { if (other !== e.target) other.open = false; });
-    }, true);
-  });
-
-  // Carruseles de imágenes por juego: botones, autoplay suave y fallback entre assets.
-  document.querySelectorAll('.gallery').forEach(gallery => {
-    const img = gallery.querySelector('.gallery-image');
-    const urls = gallery.dataset.images.split('|');
-    const count = gallery.querySelector('.gallery-count');
-    const progress = gallery.querySelector('.gallery-progress span');
-    let index = 0, timer = null, busy = false;
-    const setSlide = async (next) => {
-      if (busy) return;
-      busy = true;
-      let candidate = (next + urls.length) % urls.length;
-      // Si una imagen estándar de Steam no existe, intenta las siguientes variantes.
-      for (let tries = 0; tries < urls.length; tries++) {
-        const url = urls[candidate];
-        const ok = await new Promise(resolve => {
-          const probe = new Image();
-          probe.onload = () => resolve(true);
-          probe.onerror = () => resolve(false);
-          probe.src = url;
-        });
-        if (ok) {
-          img.classList.add('changing');
-          await new Promise(resolve => setTimeout(resolve, reduced ? 0 : 220));
-          img.src = url;
-          img.alt = 'Imagen ' + (candidate + 1) + ' de ' + gallery.dataset.label;
-          index = candidate;
-          count.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(urls.length).padStart(2,'0');
-          progress.style.width = ((index + 1) / urls.length * 100) + '%';
-          requestAnimationFrame(() => img.classList.remove('changing'));
-          busy = false;
-          return;
-        }
-        candidate = (candidate + 1) % urls.length;
-      }
-      busy = false;
-    };
-    gallery.querySelector('.gallery-prev').addEventListener('click', () => { setSlide(index - 1); restart(); });
-    gallery.querySelector('.gallery-next').addEventListener('click', () => { setSlide(index + 1); restart(); });
-    const restart = () => {
-      clearInterval(timer);
-      if (!reduced) timer = setInterval(() => setSlide(index + 1), 6500);
-    };
-    gallery.addEventListener('mouseenter', () => clearInterval(timer));
-    gallery.addEventListener('mouseleave', restart);
-    gallery.addEventListener('focusin', () => clearInterval(timer));
-    gallery.addEventListener('focusout', restart);
-    img.addEventListener('error', () => setSlide(index + 1));
-    restart();
+  document.querySelectorAll('.art img').forEach(img => {
+    const fix = () => { img.onerror = null; img.src = img.parentElement.dataset.fallback; };
+    img.onerror = fix; if (img.complete && !img.naturalWidth) fix();
   });
 
   const toast = document.getElementById('toast');
@@ -312,10 +323,6 @@ footer a{color:#cbbaff;text-decoration:none}
     toast.textContent = message; toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
   }
-  document.querySelectorAll('.copy-game').forEach(button => button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(button.dataset.copy); notify('Nombre copiado: ' + button.dataset.copy); }
-    catch { notify('No se pudo copiar automáticamente.'); }
-  }));
 
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
@@ -327,19 +334,40 @@ footer a{color:#cbbaff;text-decoration:none}
 
   const backtop = document.getElementById('backtop');
   const navLinks = [...nav.querySelectorAll('a')];
-  window.addEventListener('scroll', () => {
+  const pageSections = [...document.querySelectorAll('section[id]')];
+  let scrollQueued = false;
+  const updateScrollState = () => {
     backtop.classList.toggle('show', window.scrollY > 500);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     let current = '';
-    document.querySelectorAll('section[id]').forEach(section => {
-      if (window.scrollY >= section.offsetTop - 150) current = section.id;
-    });
+    if (atBottom) {
+      current = pageSections[pageSections.length - 1]?.id || '';
+    } else {
+      for (let i = pageSections.length - 1; i >= 0; i--) {
+        if (window.scrollY >= pageSections[i].offsetTop - Math.round(window.innerHeight * 0.32)) {
+          current = pageSections[i].id;
+          break;
+        }
+      }
+    }
     navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
-  }, {passive:true});
+    scrollQueued = false;
+  };
+  const queueScrollState = () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(updateScrollState);
+    }
+  };
+  window.addEventListener('scroll', queueScrollState, {passive:true});
+  window.addEventListener('resize', queueScrollState, {passive:true});
+  updateScrollState();
   backtop.addEventListener('click', () => window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
 
   // Fondo interactivo: partículas que reaccionan al puntero y se conectan entre sí.
   const canvas = document.getElementById('particle-bg');
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   const pointer = {x:-1000,y:-1000,active:false};
   let particles = [], width = 0, height = 0, raf = 0;
   const resize = () => {
@@ -364,8 +392,8 @@ footer a{color:#cbbaff;text-decoration:none}
     ctx.clearRect(0,0,width,height);
     if(pointer.active){
       const glow=ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,260);
-      glow.addColorStop(0,'rgba(167,139,250,.13)');
-      glow.addColorStop(.45,'rgba(240,91,120,.045)');
+      glow.addColorStop(0,'rgba(167,139,250,.08)');
+      glow.addColorStop(.45,'rgba(240,91,120,.025)');
       glow.addColorStop(1,'rgba(167,139,250,0)');
       ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
     }
@@ -392,8 +420,143 @@ footer a{color:#cbbaff;text-decoration:none}
     }
     raf=requestAnimationFrame(draw);
   };
-  if(!reduced) draw();
-  else {ctx.clearRect(0,0,width,height);}
+  const startParticles = () => {
+    if (!reduced && !document.hidden && !raf) raf = requestAnimationFrame(draw);
+  };
+  const stopParticles = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopParticles();
+    else startParticles();
+  });
+  if (!reduced) startParticles();
+  else ctx.clearRect(0,0,width,height);
+})();
+</script>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.body.appendChild(Object.assign(document.createElement('div'), {id:'progress'}));
+  const updateProgress = () => {
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const progress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+  };
+  addEventListener('scroll', updateProgress, {passive:true});
+  addEventListener('resize', updateProgress, {passive:true});
+  updateProgress();
+  const burst = (x, y, n) => { if (calm) return; for (let i = 0; i < n; i++) {
+    const d = document.body.appendChild(document.createElement('i'));
+    d.className = 'spark';
+    d.style.cssText = `left:${x}px;top:${y}px;background:${['#a78bfa','#f05b78','#fff','#e4b54a'][i%4]}`;
+    const a = Math.random()*6.28, r = 30 + Math.random()*60;
+    d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(0)`,opacity:0}], {duration:650,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => d.remove();
+  }};
+  addEventListener('click', e => {
+    if (!e.clientX && !e.clientY) return;
+    burst(e.clientX, e.clientY, e.target.closest('.art,.btn,h1') ? 22 : 8);
+    const b = e.target.closest('.btn,.filter,#backtop');
+    if (!b || calm) return;
+    const r = b.getBoundingClientRect(), w = b.appendChild(document.createElement('span'));
+    w.className = 'ripple'; w.style.left = e.clientX - r.left + 'px'; w.style.top = e.clientY - r.top + 'px';
+    setTimeout(() => w.remove(), 600);
+  });
+  if (calm) return;
+  const bind = (sel, move) => document.querySelectorAll(sel).forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      move(el.style, (e.clientX-r.left)/r.width - .5, (e.clientY-r.top)/r.height - .5);
+    });
+    el.addEventListener('pointerleave', () => ['--rx','--ry','--mx','--my','--tx','--ty'].forEach(p => el.style.removeProperty(p)));
+  });
+  bind('.art,.index a,.info-card', (s,x,y) => {
+    s.setProperty('--x', (x+.5)*100+'%'); s.setProperty('--y', (y+.5)*100+'%');
+    s.setProperty('--rx', -y*14+'deg'); s.setProperty('--ry', x*14+'deg');
+    s.setProperty('--mx', -x*4+'%'); s.setProperty('--my', -y*4+'%');
+  });
+  bind('.btn,.filter', (s,x,y) => { s.setProperty('--tx', x*10+'px'); s.setProperty('--ty', y*8+'px'); });
+})();
+</script>
+<script>
+(() => {
+  const title = document.querySelector('h1');
+  const speed = rate => title.getAnimations({subtree:true}).filter(a => a.animationName === 'flow').forEach(a => a.updatePlaybackRate(rate));
+  title.addEventListener('pointerenter', () => speed(5));
+  title.addEventListener('pointerleave', () => speed(1));
+})();
+</script>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heads = [...document.querySelectorAll('h2,.game-copy h3,.info-card h3,.index b')];
+  let mx = -999, my = -999, headingFrame = 0;
+  const updateHeadings = () => {
+    headingFrame = 0;
+    heads.forEach(el => {
+      const b = el.getBoundingClientRect();
+      const near = mx > -999 && Math.hypot(Math.max(b.left-mx, 0, mx-b.right), Math.max(b.top-my, 0, my-b.bottom)) < 200;
+      el.style.setProperty('--hr', near ? '260px' : '.1px');
+      if (near) {
+        el.style.setProperty('--hx', (mx - b.left) + 'px');
+        el.style.setProperty('--hy', (my - b.top) + 'px');
+      }
+    });
+  };
+  if (!calm) {
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (!headingFrame) headingFrame = requestAnimationFrame(updateHeadings);
+    }, {passive:true});
+    document.documentElement.addEventListener('pointerleave', () => {
+      mx = my = -999;
+      if (!headingFrame) headingFrame = requestAnimationFrame(updateHeadings);
+    });
+  }
+  document.querySelectorAll('details').forEach(d => {
+    const sum = d.querySelector('summary'), body = d.querySelector('.detail-content');
+    let anim;
+    d.classList.toggle('on', d.open);
+    d.set = open => {
+      const from = d.open ? body.offsetHeight : 0;
+      anim?.cancel();
+      d.classList.toggle('on', open);
+      if (calm) { d.open = open; return; }
+      d.open = true;
+      const full = body.offsetHeight;
+      anim = body.animate({height:[from+'px', (open ? full : 0)+'px'], paddingBottom:[from ? '17px' : '0px', open ? '17px' : '0px'], opacity:[from ? 1 : 0, open ? 1 : 0]},
+        {duration:400, easing:'cubic-bezier(.25,.8,.25,1)', fill:'forwards'});
+      anim.onfinish = () => { d.open = open; anim.cancel(); };
+    };
+    sum.addEventListener('click', e => {
+      e.preventDefault();
+      const open = !d.classList.contains('on');
+      if (open) d.closest('section, article').querySelectorAll('details.on').forEach(o => o.set(false));
+      d.set(open);
+    });
+    d.addEventListener('pointermove', e => {
+      const r = d.getBoundingClientRect();
+      d.style.setProperty('--sx', e.clientX - r.left + 'px'); d.style.setProperty('--sy', e.clientY - r.top + 'px');
+    });
+    d.addEventListener('pointerleave', () => { d.style.removeProperty('--sx'); d.style.removeProperty('--sy'); });
+  });
+  const nav = document.querySelector('nav'), box = nav.querySelector('.navlinks'), links = [...box.querySelectorAll('a')];
+  const glider = box.appendChild(Object.assign(document.createElement('i'), {id:'glider'}));
+  const glide = a => {
+    glider.style.opacity = a ? 1 : 0;
+    if (a) Object.assign(glider.style, {width:a.offsetWidth+'px', height:a.offsetHeight+'px', translate:`${a.offsetLeft}px ${a.offsetTop}px`});
+  };
+  const rest = () => glide(box.querySelector('a.active'));
+  links.forEach(a => a.addEventListener('pointerenter', () => glide(a)));
+  box.addEventListener('pointerleave', rest);
+  const updateNavDecoration = () => {
+    nav.classList.toggle('small', scrollY > 60);
+    if (!box.matches(':hover')) requestAnimationFrame(rest);
+  };
+  addEventListener('scroll', updateNavDecoration, {passive:true});
+  addEventListener('resize', updateNavDecoration, {passive:true});
+  updateNavDecoration();
 })();
 </script>
 </body>
